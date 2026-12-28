@@ -57,7 +57,11 @@ class UserMailer < ApplicationMailer
     # send a text before email in case we need to turn emails back on
     begin
       if user.phone_number
-        client = Twilio::REST::Client.new
+        client = Twilio::REST::Client.new(
+          ENV.fetch('TWILIO_API_KEY'),
+          ENV.fetch('TWILIO_API_SECRET'),
+          ENV.fetch('TWILIO_ACCOUNT_SID')
+        )
         client.messages.create(
           from: ENV.fetch('TWILIO_PHONE_NUMBER'),
           to: user.phone_number,
